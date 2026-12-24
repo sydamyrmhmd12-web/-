@@ -1,0 +1,42 @@
+#include <algorithm>
+#include <cassert>
+#include <cmath>
+#include <iostream>
+
+using namespace std;
+
+bool closeEnough(double a, double b) {
+    const double absTolerance = 1e-9;
+    const double relTolerance = 1e-9;
+
+    return abs(a - b) <=
+           max(absTolerance,
+               relTolerance * max(abs(a), abs(b)));
+}
+
+bool validInputs(double v, double r) {
+    return isfinite(v) && isfinite(r) && v >= 0 && r > 0;
+}
+
+double current(double v, double r) {
+    assert(validInputs(v, r));
+    return v / r;
+}
+
+int main() {
+    assert(closeEnough(current(12, 100), 0.12));
+    assert(closeEnough(current(0, 100), 0.0));
+    assert(closeEnough(current(12, 300), 0.04));
+    assert(closeEnough(current(12, 1), 12.0));
+
+    assert(validInputs(12, 0.001));
+    assert(closeEnough(current(12, 0.001), 12000.0));
+
+    assert(!validInputs(12, 0));
+    assert(!validInputs(12, -100));
+    assert(!validInputs(-12, 100));
+
+    cout << "All tests passed" << endl;
+
+    return 0;
+}
