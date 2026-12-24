@@ -1,0 +1,49 @@
+
+#include <iostream>
+using namespace std;
+
+// محاسبه ولتاژ
+double voltage(double current, double resistance) {
+    return current * resistance;
+}
+
+// تبدیل میلی‌آمپر به آمپر
+double milliampToAmp(double milliamp) {
+    return milliamp / 1000.0;
+}
+
+int main() {
+    double current, resistance, milliamp;
+
+    cout << "Enter current (A): ";
+    cin >> current;
+
+    if (current < 0) {
+        cout << "Error: Invalid current!";
+        return 1;
+    }
+
+    cout << "Enter resistance (Ohm): ";
+    cin >> resistance;
+
+    if (resistance <= 0) {
+        cout << "Error: Invalid resistance!";
+        return 1;
+    }
+
+    cout << "Voltage = "
+         << voltage(current, resistance) << " V" << endl;
+
+    cout << "Enter current (mA): ";
+    cin >> milliamp;
+
+    if (milliamp < 0) {
+        cout << "Error: Invalid current!";
+        return 1;
+    }
+
+    cout << "Current = "
+         << milliampToAmp(milliamp) << " A" << endl;
+
+    return 0;
+}
