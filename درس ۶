@@ -1,0 +1,59 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int option;
+
+    while (cin >> option && option != 0) {
+
+        if (option == 1) {
+            double r;
+            cin >> r;
+
+            if (r > 0)
+                cout << 12.0 / r << " A" << endl;
+            else
+                cout << "Invalid resistance" << endl;
+        }
+
+        else if (option == 2) {
+            double r;
+            cin >> r;
+
+            if (r > 0)
+                cout << 144.0 / r << " W" << endl;
+            else
+                cout << "Invalid resistance" << endl;
+        }
+
+        else if (option == 3) {
+            int n;
+            cin >> n;
+
+            if (n < 0) {
+                cout << "Invalid number" << endl;
+            }
+            else {
+                int binary[32];
+                int i = 0;
+
+                do {
+                    binary[i] = n % 2;
+                    n = n / 2;
+                    i++;
+                } while (n > 0);
+
+                for (int j = i - 1; j >= 0; j--)
+                    cout << binary[j];
+
+                cout << endl;
+            }
+        }
+
+        else {
+            cout << "Unknown option" << endl;
+        }
+    }
+
+    return 0;
+}
